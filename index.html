@@ -28,7 +28,9 @@ document.addEventListener('error',event=>{
   img.src=new URL(original,location.href).href+'?v=20261210';
 },true);
 
-grid.innerHTML=Array.from({length:45},(_,i)=>{const n=i+1,k=padded(n);return '<article class="product" data-id="'+n+'"><div class="photo"><img loading="lazy" src="'+imageBase+'images/diseno-'+k+'.webp" alt="Diseño Tie Dye '+k+'"><span class="count">Nº '+k+'</span></div><div class="product-name">Diseño Tie Dye '+k+'</div><div class="product-type">Tie Dye · Pieza de colección</div></article>'}).join('');
+// Catálogo sin fotos duplicadas. Los archivos originales se conservan en el repositorio.
+const catalogImageIds=[1,2,3,4,5,6,7,10,12,13,14,15,16,18,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,44];
+grid.innerHTML=catalogImageIds.map(n=>{const k=padded(n);return '<article class="product" data-id="'+n+'"><div class="photo"><img loading="lazy" src="'+imageBase+'images/diseno-'+k+'.webp" alt="Diseño Tie Dye '+k+'"><span class="count">Nº '+k+'</span></div><div class="product-name">Diseño Tie Dye '+k+'</div><div class="product-type">Tie Dye · Pieza de colección</div></article>'}).join('');
 grid.addEventListener('click',e=>{const card=e.target.closest('.product');if(!card)return;const k=padded(card.dataset.id);document.getElementById('large').src=imageBase+'images/diseno-'+k+'.webp';document.getElementById('title').textContent='Diseño Tie Dye '+k;modal.classList.add('open')});
 document.getElementById('close').onclick=()=>modal.classList.remove('open');modal.onclick=e=>{if(e.target===modal)modal.classList.remove('open')};document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
 </script></body></html>
