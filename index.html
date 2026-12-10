@@ -17,6 +17,15 @@
 <div id="modal" class="modal"><div class="modal-box"><button class="close" id="close" aria-label="Cerrar">×</button><img id="large" alt="Diseño Tie Dye"><div class="modal-info"><div class="kicker">Diseño de colección</div><h3 id="title"></h3><p>Explora los detalles y colores de este diseño único.</p></div></div></div>
 <script>
 const grid=document.getElementById('grid'),modal=document.getElementById('modal'),padded=i=>String(i).padStart(2,'0');
+const imageFallbackBase='https://raw.githubusercontent.com/Miguelangel213/catalogo-tiedye/main/';
+document.addEventListener('error',event=>{
+  const img=event.target;
+  if(!(img instanceof HTMLImageElement)||img.dataset.fallbackAttempted==='yes')return;
+  const original=img.getAttribute('src')||'';
+  if(!/^images\/diseno-\d{2}\.webp$/.test(original))return;
+  img.dataset.fallbackAttempted='yes';
+  img.src=imageFallbackBase+original;
+},true);
 
 grid.innerHTML=Array.from({length:45},(_,i)=>{const n=i+1,k=padded(n);return '<article class="product" data-id="'+n+'"><div class="photo"><img loading="lazy" src="images/diseno-'+k+'.webp" alt="Diseño Tie Dye '+k+'"><span class="count">Nº '+k+'</span></div><div class="product-name">Diseño Tie Dye '+k+'</div><div class="product-type">Tie Dye · Pieza de colección</div></article>'}).join('');
 grid.addEventListener('click',e=>{const card=e.target.closest('.product');if(!card)return;const k=padded(card.dataset.id);document.getElementById('large').src='images/diseno-'+k+'.webp';document.getElementById('title').textContent='Diseño Tie Dye '+k;modal.classList.add('open')});
