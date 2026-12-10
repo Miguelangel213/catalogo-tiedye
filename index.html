@@ -8,7 +8,7 @@
 </style></head><body>
 <div class="top">Prendas únicas · Color sin reglas · Hecho para expresarte</div>
 <header><a class="logo" href="#">COLOR<span> / ESTUDIO</span></a><nav><a href="#catalogo">Catálogo</a><a href="#nosotros">Nosotros</a></nav></header>
-<main><section class="hero"><div><div class="eyebrow">Colección textil · Tie Dye</div><h1>El color no sigue <em>reglas.</em></h1><p class="copy">Piezas con personalidad, color y carácter. Explora nuestra selección de diseños Tie Dye y encuentra un estilo que hable por ti.</p><a class="btn dark" href="#catalogo">Explorar catálogo ↗</a></div><div class="hero-art"><img src="images/diseno-01.webp" alt="Diseño Tie Dye"><label>Cada pieza cuenta una historia</label></div></section>
+<main><section class="hero"><div><div class="eyebrow">Colección textil · Tie Dye</div><h1>El color no sigue <em>reglas.</em></h1><p class="copy">Piezas con personalidad, color y carácter. Explora nuestra selección de diseños Tie Dye y encuentra un estilo que hable por ti.</p><a class="btn dark" href="#catalogo">Explorar catálogo ↗</a></div><div class="hero-art"><img src="https://raw.githubusercontent.com/Miguelangel213/catalogo-tiedye/main/images/diseno-01.webp" alt="Diseño Tie Dye"><label>Cada pieza cuenta una historia</label></div></section>
 <div class="marquee">HECHO PARA EXPRESARTE ✳ COLOR EN MOVIMIENTO ✳ DISEÑOS ÚNICOS ✳</div>
 <section class="section" id="catalogo"><div class="section-head"><div><div class="kicker">01 / Selección especial</div><h2>Explora el catálogo</h2></div><p class="sub">Descubre los diseños disponibles. Selecciona una pieza para verla con más detalle.</p></div><div id="grid" class="grid"></div></section>
 <section class="about" id="nosotros"><div><div class="kicker">02 / Nuestra esencia</div><h2>Una forma distinta de llevar color.</h2></div><p>Creemos que la ropa puede ser una forma de expresión. El Tie Dye convierte cada prenda en una pieza con personalidad propia: mezclas, texturas y patrones que hacen que cada diseño tenga su propia identidad.</p></section>
@@ -18,16 +18,17 @@
 <script>
 const grid=document.getElementById('grid'),modal=document.getElementById('modal'),padded=i=>String(i).padStart(2,'0');
 const imageFallbackBase='https://raw.githubusercontent.com/Miguelangel213/catalogo-tiedye/main/';
+const imageBase=imageFallbackBase;
 document.addEventListener('error',event=>{
   const img=event.target;
   if(!(img instanceof HTMLImageElement)||img.dataset.fallbackAttempted==='yes')return;
   const original=img.getAttribute('src')||'';
   if(!/^images\/diseno-\d{2}\.webp$/.test(original))return;
   img.dataset.fallbackAttempted='yes';
-  img.src=imageFallbackBase+original;
+  img.src=new URL(original,location.href).href+'?v=20261210';
 },true);
 
-grid.innerHTML=Array.from({length:45},(_,i)=>{const n=i+1,k=padded(n);return '<article class="product" data-id="'+n+'"><div class="photo"><img loading="lazy" src="images/diseno-'+k+'.webp" alt="Diseño Tie Dye '+k+'"><span class="count">Nº '+k+'</span></div><div class="product-name">Diseño Tie Dye '+k+'</div><div class="product-type">Tie Dye · Pieza de colección</div></article>'}).join('');
-grid.addEventListener('click',e=>{const card=e.target.closest('.product');if(!card)return;const k=padded(card.dataset.id);document.getElementById('large').src='images/diseno-'+k+'.webp';document.getElementById('title').textContent='Diseño Tie Dye '+k;modal.classList.add('open')});
+grid.innerHTML=Array.from({length:45},(_,i)=>{const n=i+1,k=padded(n);return '<article class="product" data-id="'+n+'"><div class="photo"><img loading="lazy" src="'+imageBase+'images/diseno-'+k+'.webp" alt="Diseño Tie Dye '+k+'"><span class="count">Nº '+k+'</span></div><div class="product-name">Diseño Tie Dye '+k+'</div><div class="product-type">Tie Dye · Pieza de colección</div></article>'}).join('');
+grid.addEventListener('click',e=>{const card=e.target.closest('.product');if(!card)return;const k=padded(card.dataset.id);document.getElementById('large').src=imageBase+'images/diseno-'+k+'.webp';document.getElementById('title').textContent='Diseño Tie Dye '+k;modal.classList.add('open')});
 document.getElementById('close').onclick=()=>modal.classList.remove('open');modal.onclick=e=>{if(e.target===modal)modal.classList.remove('open')};document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
 </script></body></html>
